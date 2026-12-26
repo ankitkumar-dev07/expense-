@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  font-family: Manrope, 'DM Sans', sans-serif;
+  color: #321c25;
+  background: #f6f0e8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+.text-muted {
+  color: #887b78;
+}
+.border-line {
+  border-color: #e5d9cc;
+}
+.bg-card {
+  background: #fffcf8;
+}
+.bg-ivory {
+  background: #f6f0e8;
+}
+.panel {
+  background: #fffcf8;
+  border: 1px solid #e5d9cc;
+  border-radius: 1.25rem;
+  box-shadow: 0 5px 20px rgba(50, 28, 37, 0.035);
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #a66b70;
+}
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  line-height: 1.15;
+  margin-top: 0.5rem;
+  color: #321c25;
+}
+.section-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #321c25;
+}
+.primary-btn,
+.secondary-btn,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: 0.2s;
+}
+.primary-btn {
+  background: #582e3b;
+  color: #fff;
+  padding: 0.75rem 1rem;
+}
+.primary-btn:hover {
+  background: #321c25;
+}
+.primary-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.secondary-btn {
+  border: 1px solid #e5d9cc;
+  background: #fffcf8;
+  color: #582e3b;
+  padding: 0.7rem 0.9rem;
+}
+.secondary-btn:hover {
+  background: #f6f0e8;
+}
+.icon-button {
+  padding: 0.6rem;
+  border: 1px solid #e5d9cc;
+  color: #582e3b;
+}
+.field-label {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #582e3b;
+}
+.field {
+  display: block;
+  width: 100%;
+  margin-top: 0.45rem;
+  border: 1px solid #e5d9cc;
+  border-radius: 0.75rem;
+  background: #fffdfa;
+  padding: 0.8rem 0.9rem;
+  color: #321c25;
+  outline: none;
+  font: inherit;
+  font-size: 0.9rem;
+}
+.field:focus {
+  border-color: #a66b70;
+  box-shadow: 0 0 0 3px rgba(166, 107, 112, 0.12);
+}
+.empty-state {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #887b78;
+  font-size: 0.875rem;
+}
+@media (max-width: 640px) {
+  .page-title {
+    font-size: 2rem;
+  }
+}
+@media print {
+  aside,
+  header,
+  button {
+    display: none !important;
+  }
+  .panel {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}

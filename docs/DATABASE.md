@@ -1,0 +1,2 @@
+# Database
+MongoDB collections: `users`, `transactions`, `budgets`, `goals`, `recurrings`. Transactions have compound `{user,date}` index; user email is unique. Every financial document stores an indexed owner reference. Amounts are positive numeric values; transaction direction is stored separately. Refresh tokens are stored only as SHA-256 hashes. Configure MongoDB Atlas with TLS and least-privilege credentials.
