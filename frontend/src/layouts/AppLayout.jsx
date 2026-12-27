@@ -15,7 +15,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import { clearUser } from '../store/store';
 import api from '../services/api';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 const links = [
   ['Overview', '/app', LayoutDashboard],
   ['Transactions', '/app/transactions', ArrowLeftRight],
@@ -31,6 +31,16 @@ export default function AppLayout() {
   const dispatch = useDispatch(),
     nav = useNavigate();
   const [open, setOpen] = useState(false);
+  // menu ko left swipe karke band karne ke liye
+  const startX = useRef(null);
+  function onTouchStart(e) {
+    startX.current = e.touches[0].clientX;
+  }
+  function onTouchEnd(e) {
+    if (startX.current === null) return;
+    if (startX.current - e.changedTouches[0].clientX > 60) setOpen(false);
+    startX.current = null;
+  }
   async function logout() {
     try {
       await api.post('/auth/logout');
@@ -41,8 +51,19 @@ export default function AppLayout() {
   }
   return (
     <div className="min-h-screen md:flex">
+      {/* menu ke bahar tap karne par band */}
+      {open && (
+        <div
+          className="fixed inset-0 z-20 bg-black/40 md:hidden touch-none"
+          onClick={() => setOpen(false)}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+        />
+      )}
       <aside
-        className={`${open ? 'block' : 'hidden'} md:flex fixed md:static z-30 w-64 h-screen flex-col bg-wine-900 text-white p-5`}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        className={`${open ? 'translate-x-0 visible' : '-translate-x-full invisible'} md:translate-x-0 md:visible transition-all duration-300 flex fixed md:static top-0 left-0 z-30 w-64 h-screen overflow-y-auto flex-col bg-wine-900 text-white p-5`}
       >
         <div className="flex items-center gap-3 px-2 py-3">
           <div className="rounded-xl bg-champagne text-wine-900 p-2">
