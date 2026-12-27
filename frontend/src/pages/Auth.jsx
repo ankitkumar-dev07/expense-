@@ -3,11 +3,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { setUser } from '../store/store';
 import api from '../services/api';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Eye, EyeOff } from 'lucide-react';
 export default function Auth({ mode = 'login' }) {
   const [form, setForm] = useState({ name: '', email: '', password: '' }),
     [error, setError] = useState(''),
-    [busy, setBusy] = useState(false);
+    [busy, setBusy] = useState(false),
+    [show, setShow] = useState(false);
   const nav = useNavigate(),
     dispatch = useDispatch(),
     signup = mode === 'register';
@@ -89,14 +90,24 @@ export default function Auth({ mode = 'login' }) {
           </label>
           <label className="field-label">
             Password
-            <input
-              className="field"
-              type="password"
-              required
-              minLength="8"
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-            />
+            <span className="relative mt-[0.45rem] block">
+              <input
+                className="field !mt-0 !pr-12"
+                type={show ? 'text' : 'password'}
+                required
+                minLength="8"
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+              />
+              <button
+                type="button"
+                onClick={() => setShow(!show)}
+                aria-label={show ? 'Hide password' : 'Show password'}
+                className="absolute inset-y-0 right-0 flex items-center px-4 text-muted"
+              >
+                {show ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </span>
           </label>
           {error && (
             <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-700">
